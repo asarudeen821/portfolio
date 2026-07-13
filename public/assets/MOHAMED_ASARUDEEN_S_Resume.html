@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOHAMED ASARUDEEN S - Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text-color: #1e293b;
+      --text-light: #64748b;
+      --primary-color: #0f172a;
+      --accent-color: #FD1843;
+      --border-color: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-color);
+      line-height: 1.5;
+      background-color: #f8fafc;
+      padding: 40px 20px;
+    }
+
+    .no-print-header {
+      max-width: 800px;
+      margin: 0 auto 20px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-color);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #0369a1;
+    }
+
+    .btn-secondary {
+      background-color: white;
+      color: var(--text-color);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background-color: #f1f5f9;
+    }
+
+    .resume-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 40px 50px;
+      box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+
+    /* Header Section */
+    .header {
+      text-align: center;
+      border-bottom: 2px solid var(--primary-color);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+
+    .name {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+
+    .title-subtitle {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--accent-color);
+      margin-bottom: 10px;
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+
+    .contact-info a {
+      color: var(--text-light);
+      text-decoration: none;
+    }
+
+    .contact-info a:hover {
+      color: var(--accent-color);
+      text-decoration: underline;
+    }
+
+    .contact-separator {
+      color: #cbd5e1;
+    }
+
+    /* Section Styles */
+    .section {
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    .summary-text {
+      font-size: 0.9rem;
+      color: var(--text-color);
+      text-align: justify;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 24px;
+      font-size: 0.9rem;
+    }
+
+    .skills-item strong {
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    .skills-item span {
+      color: var(--text-color);
+    }
+
+    /* Experience & Projects */
+    .entry {
+      margin-bottom: 14px;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2px;
+    }
+
+    .entry-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    .entry-meta {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .entry-org {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-color);
+    }
+
+    .entry-list {
+      margin-left: 18px;
+      margin-top: 4px;
+      font-size: 0.875rem;
+    }
+
+    .entry-list li {
+      margin-bottom: 3px;
+      color: var(--text-color);
+      text-align: justify;
+    }
+
+    /* Certifications List */
+    .cert-list {
+      margin-left: 18px;
+      font-size: 0.875rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3px;
+    }
+
+    .cert-list li {
+      color: var(--text-color);
+    }
+
+    /* Print styling overrides */
+    @media print {
+      body {
+        background-color: transparent;
+        padding: 0;
+      }
+
+      .no-print-header {
+        display: none !important;
+      }
+
+      .resume-container {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+
+      .entry {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print-header">
+    <a href="/" class="btn btn-secondary">&larr; Back to Portfolio</a>
+    <button onclick="window.print()" class="btn btn-primary">Print / Save as PDF</button>
+  </div>
+
+  <div class="resume-container">
+    <!-- Header -->
+    <div class="header">
+      <h1 class="name">MOHAMED ASARUDEEN S</h1>
+      <div class="title-subtitle">Full-Stack Developer (MERN) | Backend Integration Specialist | Algorithmic Optimization & Data Architectures</div>
+      <div class="contact-info">
+        <a href="mailto:deenasaru729@gmail.com">deenasaru729@gmail.com</a>
+        <span class="contact-separator">|</span>
+        <span>+91-8056694908</span>
+        <span class="contact-separator">|</span>
+        <span>Cuddalore, Tamil Nadu, India</span>
+        <span class="contact-separator">|</span>
+        <a href="https://www.linkedin.com/in/mohamed-asarudeen-094511259/" target="_blank">LinkedIn</a>
+        <span class="contact-separator">|</span>
+        <a href="https://github.com/asarudeen821" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="section">
+      <h2 class="section-title">Professional Summary</h2>
+      <p class="summary-text">
+        Full-Stack Developer (MERN Stack) with internship experience building production-grade, scalable web applications, advanced event-driven API integrations, and secure data workflows. Skilled in JavaScript, TypeScript, React.js, Node.js, Express.js, MongoDB, REST API development, OAuth 2.0, CI/CD, and Agile delivery, with hands-on expertise in algorithm optimization, machine learning classification, and database design. B.Tech in Information Technology (Expected Jun 2026).
+      </p>
+    </div>
+
+    <!-- Skills -->
+    <div class="section">
+      <h2 class="section-title">Core Skills & Keywords</h2>
+      <div class="skills-grid">
+        <div class="skills-item">
+          <strong>Languages & Frontend:</strong>
+          <span>JavaScript (ES6+), TypeScript, HTML5, CSS3, React.js</span>
+        </div>
+        <div class="skills-item">
+          <strong>Backend & APIs:</strong>
+          <span>Node.js, Express.js, REST API, OAuth 2.0, JWT Auth</span>
+        </div>
+        <div class="skills-item">
+          <strong>Database:</strong>
+          <span>MongoDB, CRUD Operations, Database Design</span>
+        </div>
+        <div class="skills-item">
+          <strong>Algorithms & ML:</strong>
+          <span>Machine Learning, ML Classification, API Context Orchestration, Heuristic Search, Data Architectures</span>
+        </div>
+        <div class="skills-item" style="grid-column: span 2;">
+          <strong>Tools & Practices:</strong>
+          <span>Git, GitHub, GitHub Copilot, Cursor, Jest, CI/CD, Agile/Scrum, SDLC, Vercel, Netlify</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="section">
+      <h2 class="section-title">Professional Experience</h2>
+      
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Software Developer Intern</span>
+          <span class="entry-meta">Feb 2026 – May 2026 | Chennai, India</span>
+        </div>
+        <div class="entry-org">Hema's Enterprises Pvt. Ltd. (HEPL)</div>
+        <ul class="entry-list">
+          <li>Engineered a production-grade UPI Payment Gateway into a no-code SaaS platform (Node.js, Express.js), reducing manual coding overhead by 40% and supporting 200+ active users.</li>
+          <li>Architected a full-stack CRUD application with OAuth 2.0 — dynamic API key generation, scope-based access control, and automated token rotation — achieving zero security incidents in production.</li>
+          <li>Built an API testing pipeline using Jest for endpoint security and performance benchmarking, reducing bug escape rate by 25%.</li>
+          <li>Developed an automated Civic Issue Detection System using ML classification algorithms, cutting manual triaging time by 35%.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Junior Web Developer Intern</span>
+          <span class="entry-meta">Jul 2025 – Aug 2025 | Avadi, India</span>
+        </div>
+        <div class="entry-org">ENTRYKODE IT Solutions</div>
+        <ul class="entry-list">
+          <li>Built a full-stack e-commerce application (TypeScript, Node.js, MongoDB) with product catalog, authentication, and shopping cart, tested with 100+ users.</li>
+          <li>Designed responsive, cross-browser UIs achieving Lighthouse scores above 85 across 4 features in 2 Agile sprint cycles.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="section">
+      <h2 class="section-title">Key Projects</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Mathina FreshHub — Smart Food Delivery Platform</span>
+          <span class="entry-meta">Mar–Jun 2026</span>
+        </div>
+        <div class="entry-org">React.js · Node.js · Express.js · MongoDB · Vercel</div>
+        <ul class="entry-list">
+          <li>Built full-stack delivery platform with user-tailored smart recipe recommendation system and JWT-secured REST APIs.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Civic Connect Platform — Automated Grievance System</span>
+          <span class="entry-meta">Mar–Jun 2026</span>
+        </div>
+        <div class="entry-org">React.js · Node.js · Express.js · MongoDB</div>
+        <ul class="entry-list">
+          <li>Multi-role grievance platform with geo-tagged mapping, automated priority sorting, and location-based routing algorithms.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Sky Travels — Flight Booking Platform</span>
+          <span class="entry-meta">Jan–Feb 2026</span>
+        </div>
+        <div class="entry-org">React.js · Node.js · Express.js · MongoDB</div>
+        <ul class="entry-list">
+          <li>Real-time seat selection with custom search heuristics and personalized travel recommendation algorithms, cutting booking time by 20%.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">E-Commerce Platform — MERN Full-Stack</span>
+          <span class="entry-meta">Sep–Nov 2025</span>
+        </div>
+        <div class="entry-org">React.js · Node.js · Express.js · MongoDB · OAuth 2.0 · Netlify</div>
+        <ul class="entry-list">
+          <li>Production-grade platform with OAuth 2.0 and multi-step checkout, handling 300+ concurrent sessions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="section">
+      <h2 class="section-title">Education</h2>
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">B.Tech in Information Technology</span>
+          <span class="entry-meta">Nov 2022 – Jun 2026 (Expected)</span>
+        </div>
+        <div class="entry-org">Anna University — Aalim Muhammed Salegh College of Engineering, Chennai, India</div>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div class="section" style="margin-bottom: 0;">
+      <h2 class="section-title">Certifications & Achievements</h2>
+      <ul class="cert-list">
+        <li>• MERN Stack Software Development — Hema's Enterprises Pvt. Ltd. (HEPL)</li>
+        <li>• Introduction to Front-End Development — Simplilearn</li>
+        <li>• Web Development Job Landscape (MDL-267) — IBM SkillsBuild</li>
+        <li>• Python: Mastering the Essentials — Scaler</li>
+        <li>• AINCAT 2025 — Top performer among 50,000+ participants (Naukri Campus)</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    // Auto trigger print dialogue when page loads with ?print=true parameter
+    window.onload = function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('print') === 'true') {
+        setTimeout(function() {
+          window.print();
+        }, 500);
+      }
+    };
+  </script>
+</body>
+</html>
